@@ -1,6 +1,9 @@
 import express from "express";
 import mongoose from "mongoose";
 import bodyParser from "express";
+
+import cors from "cors";
+
 import dotenv from "dotenv";
 dotenv.config({ path: "./.env" });
 
@@ -9,6 +12,7 @@ import contactRouter from "./Routes/contact.js";
 
 const app = express();
 
+app.use(cors({ origin: "*" }));
 app.use(bodyParser.json());
 // app.use(express.urlencoded({ extended: true, limit: "10MB" }));
 
@@ -21,13 +25,9 @@ mongoose
   .then(() => console.log(`Database connected successfully..!`))
   .catch((err) => console.log(`Error : ${err}`));
 
-app.get("/", (req, res) => {
-  res.json({
-    name: "Shaik Moulali",
-    age: 24,
-    address: "Sattenapalle",
-  });
-});
+// app.get("/", (req, res) => {
+
+// });
 
 //User Routes...
 app.use("/api/user", userRouter);
